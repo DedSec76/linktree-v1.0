@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+    --principal-green: #c8d97c;
+    --bg-card: #f1fcbd;
+    --principalText: #2c351e;
+    --bg-toggleButton: #78824a;
+    --bg-root: #8d9957;
+    --button-style-text: #1e2330;
+}
+
+@media (prefers-color-scheme: dark) {
+  
+}
+
+@theme {
+    --color-principal-green: var(--principal-green);
+    --color-backgroundCard: var(--bg-card);
+    --color-principalText: var(--principalText);
+    --color-bg-toggleButton: var(--bg-toggleButton);
+    --color-bg-root: var(--bg-root);
+    --color-button-style-text: var(--button-style-text);
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--principalText);
+}
+
+.icon {
+    font-family: "Material Symbols Outlined";
+    font-style: normal;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga";
+}
+
+.profileLinkCard {
+    @apply active:border-r-2 active:border-b-2 active:translate-y-0.5 ease-in rounded-full text-[14px] py-2 px-2 border-2 border-r-6 border-b-6 bg-backgroundCard flex justify-between items-center
+}
+
+.profileDetailsCard {
+    @apply hover:border-r-7 hover:border-b-7 active:border-r-2 active:border-b-2 active:translate-y-0.5 ease-in rounded-4xl text-[14px] border-2 border-r-6 border-b-6 bg-backgroundCard
+}
+
+/* Animations */
+@keyframes scrollFade {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100px) scale(1.01);
+    }
+}
