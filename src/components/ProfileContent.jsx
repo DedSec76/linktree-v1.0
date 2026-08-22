@@ -5,19 +5,19 @@ export const ProfileContent = () => {
     return (
         <section data-section="links" className="px-4 flex flex-col gap-3">
             <ProfileLinkCard text={"Brand ambassador application ✊"} />
-            <ProfileLinkCard imageSrc="/src/assets/ProfileCard/cardImage.webp" text={"pistakio recipe book 💌"} />
-            <ProfileLinkCard imageSrc={"/src/assets/ProfileCard/cardImage2.webp"} text={"shop our website 🌟"} />
-            <ProfileLinkCard imageSrc={"/src/assets/ProfileCard/cardImage3.webp"} text={"wholesale pistakio"} />
-            <ProfileLinkCard imageSrc={"/src/assets/ProfileCard/cardImage4.webp"} text={"find us in store"} />
+            <ProfileLinkCard imageSrc="/assets/ProfileCard/cardImage.webp" text={"pistakio recipe book 💌"} />
+            <ProfileLinkCard imageSrc={"/assets/ProfileCard/cardImage2.webp"} text={"shop our website 🌟"} />
+            <ProfileLinkCard imageSrc={"/assets/ProfileCard/cardImage3.webp"} text={"wholesale pistakio"} />
+            <ProfileLinkCard imageSrc={"/assets/ProfileCard/cardImage4.webp"} text={"find us in store"} />
             <ProfileLinkCard text={"become an affiliate ✨💓"} />
-            <ProfileLinkCard imageSrc={"/src/assets/ProfileCard/cardImage5.jpeg"} text={"follow us on tiktok!"} />
+            <ProfileLinkCard imageSrc={"/assets/ProfileCard/cardImage5.jpeg"} text={"follow us on tiktok!"} />
 
             <ProfileCollageCard 
-                    srcImage1={"./assets/ProfileCollage/cuadroImage.jpg"}
-                    srcImage2={"./assets/ProfileCollage/cuadroImage2.jpg"}
-                    srcImage3={"./assets/ProfileCollage/cuadroImage3.jpg"}
-                    srcImage4={"./assets/ProfileCollage/cuadroImage4.jpg"} 
-                    srcImage5={"./assets/ProfileCollage/cuadroImage5.jpg"} 
+                    srcImage1={"/assets/ProfileCollage/cuadroImage.jpg"}
+                    srcImage2={"/assets/ProfileCollage/cuadroImage2.jpg"}
+                    srcImage3={"/assets/ProfileCollage/cuadroImage3.jpg"}
+                    srcImage4={"/assets/ProfileCollage/cuadroImage4.jpg"} 
+                    srcImage5={"/assets/ProfileCollage/cuadroImage5.jpg"} 
             />
 
             {/* Social Medias */}

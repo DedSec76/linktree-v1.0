@@ -3,22 +3,22 @@ import { ProductCard } from "./ProductCard";
 
 const products = [
     {
-        imageSrc: "/src/assets/ProductStore/imageProduct.webp",
+        imageSrc: "/assets/ProductStore/imageProduct.webp",
         title: "The Pistakio Hat",
         price: 33
     },
     {
-        imageSrc: "/src/assets/ProductStore/imageProduct2.webp",
+        imageSrc: "/assets/ProductStore/imageProduct2.webp",
         title: 'The "Creamy & Crunchy" Duo',
         price: 30
     },
     {
-        imageSrc: "/src/assets/ProductStore/imageProduct3.webp",
+        imageSrc: "/assets/ProductStore/imageProduct3.webp",
         title: 'Crunchy Pistachio Spread',
         price: 15
     },
     {
-        imageSrc: "/src/assets/ProductStore/imageProduct4.webp",
+        imageSrc: "/assets/ProductStore/imageProduct4.webp",
         title: 'Creamy Pistachio Spread',
         price: 15
     }
