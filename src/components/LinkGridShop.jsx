@@ -26,11 +26,11 @@ const products = [
 export const LinkGridShop = () => {
     return (
         <section data-section="shop"
-                 className="px-4 grid grid-cols-2 gap-2">
-            {products.map(product => (
+                 className="min-h-14 px-4 grid grid-cols-2 gap-2">
+            {products.length <= 0 ? <p className="col-span-2 text-center lg:text-lg text-red-600 bg-red-100 font-bold tracking-wide mt-4 p-2">There are no products yet</p> 
+            : products.map(product => (
                 <ProductCard key={product.imageSrc} product={product} />
             ))}
-            
         </section>
     )
 }

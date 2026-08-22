@@ -1,11 +1,24 @@
 import { useState } from "react"
+import { motion, useScroll, useTransform } from "motion/react";
 import { ActionButton } from "../ui/ActionButton"
 import { SpanIcon } from "../ui/SpanIcon"
 import { useEffect } from "react";
 
-
 export const MainHero = ({ toggle, handleClick }) => {
+    const { scrollY } = useScroll();
     const isActive = (button) => toggle === button.name ? "opacity-100 bg-white text-black" : ""
+
+    const opacity = useTransform(
+        scrollY,
+        [0, 500],
+        [1, 0]
+    )
+
+    const blur = useTransform(
+        scrollY,
+        [0, 500],
+        [0, 10]
+    );
 
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -28,6 +41,7 @@ export const MainHero = ({ toggle, handleClick }) => {
 
     return (
         <section className="">
+            <motion.section className="min-h-20" style={{opacity, filter: blur.get() ? `blur(${blur.get()}px)`: undefined}}>
             <section className="relative h-[calc(100vw-80px)] sm:max-h-125 w-full px-4 pt-4">
                 <div className="absolute inset-0
                                 bg-[url('/assets/hero/heroImage.webp')] 
@@ -43,6 +57,7 @@ export const MainHero = ({ toggle, handleClick }) => {
                     <ActionButton icon="upload" />
                 </div>
             </section>
+            </motion.section>
 
             {/* Brand logo */}
             <div className="mx-6">
