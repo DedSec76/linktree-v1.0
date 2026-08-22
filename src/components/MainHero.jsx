@@ -30,7 +30,7 @@ export const MainHero = ({ toggle, handleClick }) => {
         <section className="">
             <section className="relative h-[calc(100vw-80px)] sm:max-h-125 w-full px-4 pt-4">
                 <div className="absolute inset-0
-                                bg-[url('./assets/hero/heroImage.webp')] 
+                                bg-[url('/assets/hero/heroImage.webp')] 
                                 bg-cover
                                 bg-center
                                 mask-b-from-70%
@@ -47,7 +47,7 @@ export const MainHero = ({ toggle, handleClick }) => {
             {/* Brand logo */}
             <div className="mx-6">
                 <div className="mx-auto max-w-[90%]">
-                    <h1><img src="/src/assets/hero/logoPistakio.png" alt="Titulo principal pistakio" /></h1>
+                    <h1><img src="/assets/hero/logoPistakio.png" alt="Titulo principal pistakio" /></h1>
                 </div>
             </div>
             
