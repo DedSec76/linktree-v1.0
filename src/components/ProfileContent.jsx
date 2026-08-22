@@ -13,11 +13,11 @@ export const ProfileContent = () => {
             <ProfileLinkCard imageSrc={"/src/assets/ProfileCard/cardImage5.jpeg"} text={"follow us on tiktok!"} />
 
             <ProfileCollageCard 
-                    srcImage1={"/src/assets/ProfileCollage/cuadroImage.jpg"}
-                    srcImage2={"/src/assets/ProfileCollage/cuadroImage2.jpg"}
-                    srcImage3={"/src/assets/ProfileCollage/cuadroImage3.jpg"}
-                    srcImage4={"/src/assets/ProfileCollage/cuadroImage4.jpg"} 
-                    srcImage5={"/src/assets/ProfileCollage/cuadroImage5.jpg"} 
+                    srcImage1={"./assets/ProfileCollage/cuadroImage.jpg"}
+                    srcImage2={"./assets/ProfileCollage/cuadroImage2.jpg"}
+                    srcImage3={"./assets/ProfileCollage/cuadroImage3.jpg"}
+                    srcImage4={"./assets/ProfileCollage/cuadroImage4.jpg"} 
+                    srcImage5={"./assets/ProfileCollage/cuadroImage5.jpg"} 
             />
 
             {/* Social Medias */}

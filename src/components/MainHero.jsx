@@ -30,7 +30,7 @@ export const MainHero = ({ toggle, handleClick }) => {
         <section className="">
             <section className="relative h-[calc(100vw-80px)] sm:max-h-125 w-full px-4 pt-4">
                 <div className="absolute inset-0
-                                bg-[url('/src/assets/hero/heroImage.webp')] 
+                                bg-[url('./assets/hero/heroImage.webp')] 
                                 bg-cover
                                 bg-center
                                 mask-b-from-70%
