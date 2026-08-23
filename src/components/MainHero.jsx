@@ -1,68 +1,74 @@
-import { useState } from "react"
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform, useMotionTemplate } from "motion/react";
 import { ActionButton } from "../ui/ActionButton"
 import { SpanIcon } from "../ui/SpanIcon"
-import { useEffect } from "react";
+import { useRef } from "react";
 
+const toggleButtons = [
+    {name: "links"},
+    {name: "shop"},
+]
 export const MainHero = ({ toggle, handleClick }) => {
-    const { scrollY } = useScroll();
     const isActive = (button) => toggle === button.name ? "opacity-100 bg-white text-black" : ""
+    const heroRef = useRef(null);
 
+    const { scrollYProgress } = useScroll({
+        target: heroRef,
+        offset: ["start start", "end start"]
+    });
+    
     const opacity = useTransform(
-        scrollY,
-        [0, 500],
+        scrollYProgress,
+        [0, 1],
         [1, 0]
     )
 
     const blur = useTransform(
-        scrollY,
-        [0, 500],
-        [0, 10]
+        scrollYProgress,
+        [0, 1],
+        [0, 12]
     );
 
-    const [isScrolled, setIsScrolled] = useState(false);
+    const scale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, 1.05]
+    )
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 295)
-        }
-
-        window.addEventListener("scroll", handleScroll)
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll)
-        }
-    }, [])
-
-    const toggleButtons = [
-        {name: "links"},
-        {name: "shop"},
-    ]
+    const filter = useMotionTemplate`blur(${blur}px)`
 
     return (
-        <section className="">
-            <motion.section className="min-h-20" style={{opacity, filter: blur.get() ? `blur(${blur.get()}px)`: undefined}}>
-            <section className="relative h-[calc(100vw-80px)] sm:max-h-125 w-full px-4 pt-4">
-                <div className="absolute inset-0
-                                bg-[url('/assets/hero/heroImage.webp')] 
-                                bg-cover
-                                bg-center
-                                mask-b-from-70%
-                                mask-radial-[90%_70%]
-                                mask-radial-from-90%" 
-                />
-
-                <div className={`sticky top-4 z-10 flex justify-between transition-all duration-500 ease-out ${isScrolled ? "opacity-0 scrollFade pointer-events-none" : "opacity-100"}`}>
-                    <ActionButton icon="person" />
-                    <ActionButton icon="upload" />
+        <section ref={heroRef} className="relative w-full"> 
+            <div>
+                {/* Buttons */}
+                <div className={`sticky top-1/12 z-40 px-8 lg:px-12 flex justify-between pointer-events-none`}>
+                    <div className="pointer-events-auto">
+                        <ActionButton icon="person" />   
+                    </div>
+                    <div className="pointer-events-auto">
+                        <ActionButton icon="upload" />
+                    </div>
                 </div>
-            </section>
-            </motion.section>
 
-            {/* Brand logo */}
-            <div className="mx-6">
-                <div className="mx-auto max-w-[90%]">
-                    <h1><img src="/assets/hero/logoPistakio.png" alt="Titulo principal pistakio" /></h1>
+                {/* Hero Image Animated */}
+                <motion.section className="-mt-20 flex flex-col justify-between" style={{opacity, filter, scale}}>                                   
+                    <section className="relative h-[calc(100vw-80px)] sm:max-h-125 w-full px-4 pt-4">
+                        <div className="absolute mt-10 inset-0 rounded-t-4xl overflow-hidden
+                                        bg-[url('/assets/hero/heroImage.webp')] 
+                                        bg-cover
+                                        bg-center 
+                                        blur-[0.6px]
+                                        mask-b-from-70%
+                                        mask-radial-[90%_70%]
+                                        mask-radial-from-90%" 
+                        />
+                    </section>
+                </motion.section>
+
+                {/* Brand logo */}
+                <div className="mx-6 md:mx-8">
+                    <div className="mx-auto max-w-[90%]">
+                        <h1><img src="/assets/hero/logoPistakio.png" alt="Titulo principal pistakio" /></h1>
+                    </div>
                 </div>
             </div>
             

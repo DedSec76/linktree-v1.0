@@ -42,8 +42,8 @@ function App() {
   };
 
   return (
-    <div className="sm:pt-10">
-      <div className="sm:max-w-145 rounded-t-4xl shadow-2xl overflow-hidden mx-auto relative bg-principal-green">
+    <div className="relative sm:pt-10">
+      <div className="sm:max-w-145 bg-principal-green shadow-2xl mx-auto rounded-t-4xl">
         <MainHero toggle={toggle} handleClick={handleClick} />
         
         <AnimatePresence mode="wait" custom={direction}>
